@@ -26,12 +26,42 @@ const featured = [
 ];
 
 const others = [
-  ['Application mobile de gestion des tickets', 'SONABEL · 2023', 'Développement Flutter et Dart pour consulter, traiter et transférer les tickets de support. Tableau de bord, recherche, historique et notifications push.'],
-  ['Centre de contact SONABEL', 'Télécoms · Centre de contact', 'Contribution à la personnalisation des scripts de centre de contact et au suivi des demandes clients.'],
-  ['Gestion des interventions terrain', 'Application mobile', 'Application de suivi des interventions avec filtrage des tickets, historique, géolocalisation et validation par un superviseur.'],
-  ['Gestion des tickets GLPI Mobile', 'Application mobile · API', 'Application Flutter interfacée avec GLPI pour consulter et transférer des tickets, suivre leur urgence et recevoir des notifications.'],
-  ['Intranet ministériel', 'Application web', 'Plateforme de consultation et de gestion documentaire avec autorisations, téléchargements contrôlés et traçabilité des accès.'],
-  ['Gestion de projets collaboratifs', 'Application web', 'Plateforme de coordination des tâches, de suivi des projets et de consultation des indicateurs d’avancement.']
+  {
+    title: 'Application mobile de gestion des tickets', category: 'SONABEL · 2023',
+    context: 'Application mobile destinée aux équipes de support de SONABEL au Burkina Faso pour suivre les demandes et intervenir en mobilité.',
+    points: ['Développement de bout en bout en Flutter et Dart.', 'Tableau de bord, recherche et classement des tickets par urgence.', 'Consultation, traitement, transfert et historique des tickets.', 'Notifications push, gestion des droits et tests avant livraison.'],
+    stack: 'Flutter · Dart · Notifications push'
+  },
+  {
+    title: 'Centre de contact SONABEL', category: 'Télécoms · Centre de contact',
+    context: 'Contribution à la personnalisation d’une solution de centre de contact pour structurer le traitement des appels entrants.',
+    points: ['Personnalisation des scripts de la plateforme Altitude / Enghouse.', 'Affichage des informations utiles aux agents et recueil des demandes.', 'Contribution à la création et au suivi des tickets jusqu’à leur résolution.', 'Exploitation de données et de procédures stockées pour le suivi.'],
+    stack: 'Altitude / Enghouse · SQL Server · Procédures stockées'
+  },
+  {
+    title: 'Gestion des interventions terrain', category: 'Application mobile',
+    context: 'Application de suivi des interventions de dépannage pour les agents et superviseurs sur le terrain.',
+    points: ['Filtrage des tickets par zone et centre de distribution.', 'Consultation de l’historique et mise à jour des interventions géolocalisées.', 'Suivi des articles et outils utilisés pendant les interventions.', 'Validation des interventions par un superviseur et gestion des rôles.'],
+    stack: 'Flutter · Node.js / Express · SQL Server · API REST'
+  },
+  {
+    title: 'Gestion des tickets GLPI Mobile', category: 'Application mobile · API',
+    context: 'Application Flutter connectée à GLPI pour rendre le suivi des demandes de support accessible depuis un smartphone.',
+    points: ['Tableau de bord et indicateurs de suivi des tickets.', 'Recherche, consultation et classement par niveau d’urgence.', 'Transfert des tickets et consultation de leur historique.', 'Réception de notifications relatives aux demandes.'],
+    stack: 'Flutter · Dart · API REST GLPI · Notifications push'
+  },
+  {
+    title: 'Intranet ministériel', category: 'Application web',
+    context: 'Application web de consultation et de gestion centralisée de documents pour un environnement ministériel.',
+    points: ['Interface de consultation et de gestion documentaire.', 'Téléchargement contrôlé et gestion des autorisations.', 'Traçabilité des consultations et des accès.', 'Déploiement dans un environnement Linux.'],
+    stack: 'PHP · JavaScript · MySQL · Linux'
+  },
+  {
+    title: 'Gestion de projets collaboratifs', category: 'Application web',
+    context: 'Plateforme de coordination des équipes et de suivi de l’avancement des projets.',
+    points: ['Tableau de bord avec rapports et indicateurs.', 'Vues Kanban et calendrier pour organiser les tâches.', 'Gestion des équipes, des rôles et des notifications.', 'Messagerie intégrée et échanges en temps réel selon la configuration.'],
+    stack: 'React · TypeScript · Node.js · PostgreSQL · Socket.io'
+  }
 ];
 
 const experiences = [
@@ -45,14 +75,14 @@ const experiences = [
 ];
 
 const skills = [
+  ['API & intégration', 'REST, SOAP, GraphQL, JSON, webhooks et intégration de systèmes'],
+  ['Développement', 'Node.js, NestJS, Express, C#/.NET, PHP, JavaScript, TypeScript'],
+  ['Bases de données', 'PostgreSQL, SQL Server, MySQL, MongoDB, Oracle Database'],
+  ['Sécurité & continuité', 'JWT, OAuth2, RBAC, certificats et traçabilité des transactions'],
   ['Systèmes', 'Windows Server, Linux Debian, Active Directory, GPO, IIS, Apache, SSH'],
   ['Exploitation', 'Maintenance applicative, support, diagnostic, déploiement, sauvegardes, environnements Live et Backup'],
-  ['Automatisation', 'Shell, Bash, Python et scripts d’exploitation'],
-  ['Bases de données', 'PostgreSQL, SQL Server, MySQL, MongoDB, Oracle Database'],
-  ['Développement', 'Node.js, NestJS, Express, C#/.NET, PHP, JavaScript, TypeScript'],
   ['Web & mobile', 'React, Next.js, Vue.js, React Native, Flutter, Dart'],
-  ['API & intégration', 'REST, SOAP, GraphQL, JSON, webhooks et intégration de systèmes'],
-  ['Sécurité & continuité', 'JWT, OAuth2, RBAC, certificats et traçabilité des transactions'],
+  ['Automatisation', 'Shell, Bash, Python et scripts d’exploitation'],
   ['Outils & plateformes', 'Docker, Git, GitHub Actions, AWS, Kubernetes, GLPI, Genesys Cloud, Cisco CUCM, Jira']
 ];
 
@@ -86,8 +116,10 @@ document.querySelector('#featured-projects').innerHTML = featured.map((p, i) => 
       <h3>${p.title}</h3><p>${p.summary}</p><div class="project-more">Découvrir le projet <span aria-hidden="true">↗</span></div></div>
   </button>`).join('');
 
-document.querySelector('#other-projects').innerHTML = others.map(([title, category, description], i) => `
-  <details><summary><span class="list-number">${pad(i+4)}</span><span class="list-title">${title}</span><span class="list-category">${category}</span><span class="list-toggle" aria-hidden="true">+</span></summary><p class="list-description">${description}</p></details>`).join('');
+document.querySelector('#other-projects').innerHTML = others.map((p, i) => `
+  <details><summary><span class="list-number">${pad(i+4)}</span><span class="list-title">${p.title}</span><span class="list-category">${p.category}</span><span class="list-toggle" aria-hidden="true">+</span></summary>
+    <div class="list-description"><p>${p.context}</p><h4>Contributions et fonctionnalités</h4><ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul><h4>Environnement technique</h4><p>${p.stack}</p></div>
+  </details>`).join('');
 
 document.querySelector('#timeline').innerHTML = experiences.map(([date, title, company, description]) => `
   <article class="timeline-row"><div class="timeline-date">${date}</div><div><h3>${title}</h3><p>${company} · ${description}</p></div></article>`).join('');
